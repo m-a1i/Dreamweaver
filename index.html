@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paarees Perfumes | The Endless Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CORE STYLES (Sandman Dark Aesthetic) --- */
+        :root {
+            --bg-dark: #070708;
+            --panel-dark: #121316;
+            --text-light: #e2e8f0;
+            --text-dim: #94a3b8;
+            --accent-gold: #c5a880;
+            --accent-crimson: #7f1d1d;
+            --accent-teal: #0f766e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        h1, h2, h3, .brand-logo {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(7, 7, 8, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(197, 168, 128, 0.1);
+            z-index: 1000;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+
+        .brand-logo span {
+            color: var(--accent-gold);
+        }
+
+        nav th, nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-gold);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(transparent, var(--bg-dark)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="%23fff" opacity="0.3"/></svg>');
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 40%, var(--bg-dark) 90%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeIn 2s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .cta-btn {
+            border: 1px solid var(--accent-gold);
+            padding: 0.8rem 2rem;
+            background: transparent;
+            color: var(--text-light);
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 5;
+        }
+
+        .cta-btn:hover {
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(197, 168, 128, 0.4);
+        }
+
+        /* --- THE BOOK OF DESTINY INTERACTIVE ELEMENT --- */
+        .destiny-container {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--accent-gold);
+        }
+
+        .book-of-destiny {
+            background: var(--panel-dark);
+            border: 2px solid #232429;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            border-radius: 4px;
+            display: flex;
+            min-height: 600px;
+            position: relative;
+        }
+
+        /* Book Spine/Center Split */
+        .book-of-destiny::after {
+            content: '';
+            position: absolute;
+            left: 50%; top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(transparent, rgba(197,168,128,0.3), transparent);
+            transform: translateX(-50%);
+        }
+
+        /* Left Page: Index Controls */
+        .destiny-page-left {
+            flex: 1;
+            padding: 3rem;
+            border-right: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .filter-group {
+            margin-bottom: 2rem;
+        }
+
+        .filter-group h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .tag-btn {
+            background: #1a1b20;
+            border: 1px solid #2d3139;
+            color: var(--text-light);
+            padding: 0.5rem 1rem;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .tag-btn:hover, .tag-btn.active {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            background: rgba(197, 168, 128, 0.05);
+        }
+
+        /* Right Page: Dynamic Content Manifestations */
+        .destiny-page-right {
+            flex: 1;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .manifestation-content {
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .manifestation-content.fade-out {
+            opacity: 0;
+        }
+
+        .perfume-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .perfume-brand {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .perfume-desc {
+            color: var(--text-dim);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .perfume-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 1.5rem;
+        }
+
+        .price {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+        }
+
+        .doc-link {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            border-bottom: 1px dashed var(--accent-gold);
+            padding-bottom: 2px;
+            color: var(--accent-gold);
+        }
+
+        .doc-link:hover {
+            border-bottom-style: solid;
+        }
+
+        /* --- THE UTILITY DOWNLOAD AREA --- */
+        .vault-section {
+            background: #0b0c0e;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .vault-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 1rem 2.5rem;
+            background: var(--panel-dark);
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .vault-btn:hover {
+            border-color: var(--text-light);
+            background: #16171b;
+        }
+
+        /* --- SANCTUARY & CONTACT (The Library of Destiny) --- */
+        .sanctuary-section {
+            padding: 6rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .location-box {
+            background: var(--panel-dark);
+            padding: 3rem;
+            border: 1px solid #1e2025;
+            margin-top: 2rem;
+            border-radius: 2px;
+        }
+
+        .location-box p {
+            margin-bottom: 1rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        .mail-trigger {
+            display: inline-block;
+            margin-top: 1.5rem;
+            font-family: 'Cinzel', serif;
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            border: 1px solid var(--accent-gold);
+            padding: 0.75rem 2rem;
+            transition: all 0.3s;
+        }
+
+        .mail-trigger:hover {
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px rgba(197, 168, 128, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            font-size: 0.8rem;
+            color: #475569;
+            border-top: 1px solid rgba(255,255,255,0.02);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Layout for Mobile Book */
+        @media (max-width: 850px) {
+            .book-of-destiny { flex-direction: column; }
+            .book-of-destiny::after { display: none; }
+            .destiny-page-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.05); }
+            header { flex-direction: column; gap: 1rem; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-logo">PAAREES<span>.</span></div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">The Awake</a></li>
+                <li><a href="#destiny">The Book</a></li>
+                <li><a href="#vault">The Price Ledger</a></li>
+                <li><a href="#sanctuary">The Sanctuary</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>BOTTLED REALMS</h1>
+        <p>"From the Library of Lucien, formulas drawn directly from the lives of the Endless. Experience scent profiles parsed from memory, death, and desire."</p>
+        <button class="cta-btn" onclick="document.getElementById('destiny').scrollIntoView({behavior: 'smooth'});">Open the Book of Destiny</button>
+    </section>
+
+    <section class="destiny-container" id="destiny">
+        <h2 class="section-title">The Book of Destiny</h2>
+        
+        <div class="book-of-destiny">
+            <div class="destiny-page-left">
+                <div>
+                    <div class="filter-group">
+                        <h3>Filter by Noble House</h3>
+                        <div class="filter-tags" id="brand-filters">
+                            <button class="tag-btn active" data-filter="brand" data-value="all">All Houses</button>
+                            <button class="tag-btn" data-filter="brand" data-value="Dior">Dior</button>
+                            <button class="tag-btn" data-filter="brand" data-value="Davidoff">Davidoff</button>
+                            <button class="tag-btn" data-filter="brand" data-value="CK">Calvin Klein</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3>Filter by Nature</h3>
+                        <div class="filter-tags" id="nature-filters">
+                            <button class="tag-btn active" data-filter="nature" data-value="all">All Manifestations</button>
+                            <button class="tag-btn" data-filter="nature" data-value="Gents">Gents</button>
+                            <button class="tag-btn" data-filter="nature" data-value="Ladies">Ladies</button>
+                            <button class="tag-btn" data-filter="nature" data-value="Common">Common</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <p style="font-size: 0.75rem; color: #475569; font-style: italic;">Turn the filters to rewrite the pages of the manifest...</p>
+            </div>
+
+            <div class="destiny-page-right">
+                <div class="manifestation-content" id="manifestation-target">
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="vault-section" id="vault">
+        <button class="vault-btn" onclick="alert('Downloading the Complete Price Ledger Word Document Manifest...');">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 8px;"><path d="M4.854 14.854a.5.5 0 0 1-.708 0l-4-4a.5.5 0 1 1 .708-.708L4 13.293V3.5a.5.5 0 0 1 1 0v9.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4zM3.5 1h9a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></svg>
+            Download Global Price Ledger (.DOCX)
+        </button>
+    </section>
+
+    <section class="sanctuary-section" id="sanctuary">
+        <h2>The Physical Sanctuary</h2>
+        <p style="color: var(--text-dim); margin-top: 0.5rem;">For those who wish to cross the threshold into the waking realm.</p>
+        
+        <div class="location-box">
+            <h3 style="margin-bottom: 1rem; font-family: 'Cinzel';">Paarees Perfumes Corp.</h3>
+            <p>7th Gate of the Dreaming, Avenue of Glass Architecture</p>
+            <p>Metropolis Core, Phase IV</p>
+            <p style="font-size: 0.9rem; color: var(--accent-gold);">Open from Twilight until the Waking Hour.</p>
+            
+            <a href="mailto:sanctuary@paareesperfumes.com?subject=Inquiry to the Endless Vault" class="mail-trigger">
+                Summon via Local Mail Client
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Paarees Perfumes. Bound in the text of Destiny. All rights dreamed.
+    </footer>
+
+    <script>
+        // Data Vault containing the merged concept products
+        const perfumeDatabase = [
+            {
+                id: 1,
+                name: "Death's Embrace (Timeless Love)",
+                brand: "Dior",
+                nature: "Ladies",
+                desc: "An impossibly warm, comforting dark floral layer. Smells like a reassuring soft hand, crisp autumn leaves, clean rain, and a timeless velvet base that lingers long after you leave the room. It is the soothing quietness of the end and the start.",
+                price: "$185",
+                doc: "dior_deaths_embrace.docx"
+            },
+            {
+                id: 2,
+                name: "Desire's Edge (The Pull)",
+                brand: "CK",
+                nature: "Common",
+                desc: "Sharp, intoxicating, and constantly shifting. A unisex masterwork blending raw smoky amber, heavy patchouli, and sudden, electric citrus. It doesn't ask for attention—it demands it entirely, capturing the exact scent profile of physical obsession.",
+                price: "$140",
+                doc: "ck_desires_edge.docx"
+            },
+            {
+                id: 3,
+                name: "The Dreaming Sea",
+                brand: "Davidoff",
+                nature: "Gents",
+                desc: "Cold, cosmic, deep ocean currents laced with ancient library musk and star anise. Designed for the brooding sovereign who travels through midnight coordinates. Crisp, clean, but infinitely deep.",
+                price: "$110",
+                doc: "davidoff_dreaming_sea.docx"
+            },
+            {
+                id: 4,
+                name: "Morpheus Pure Black",
+                brand: "Dior",
+                nature: "Gents",
+                desc: "Light-absorbing vetiver, bitter cacao, and premium black suede leather notes. A tailored silhouette of fragrance that wears like a heavy midnight coat.",
+                price: "$210",
+                doc: "dior_pure_black.docx"
+            }
+        ];
+
+        // Track state variables
+        let activeFilters = {
+            brand: 'all',
+            nature: 'all'
+        };
+
+        const target = document.getElementById('manifestation-target');
+
+        // Main rendering machine
+        function updateBookPage() {
+            // Apply filtering logic
+            const filteredProducts = perfumeDatabase.filter(item => {
+                const brandMatch = activeFilters.brand === 'all' || item.brand === activeFilters.brand;
+                const natureMatch = activeFilters.nature === 'all' || item.nature === activeFilters.nature;
+                return brandMatch && natureMatch;
+            });
+
+            // Fade out current text slightly for smooth transitioning effect
+            target.classList.add('fade-out');
+
+            setTimeout(() => {
+                target.innerHTML = '';
+
+                if (filteredProducts.length === 0) {
+                    target.innerHTML = `
+                        <h3 class="perfume-title" style="font-size: 1.5rem; color: var(--text-dim)">Blank Page</h3>
+                        <p class="perfume-desc">Destiny holds no formulas fitting this cross-specification in this current universe cycle.</p>
+                    `;
+                } else {
+                    // Grab first matching item for page preview presentation
+                    const item = filteredProducts[0];
+                    target.innerHTML = `
+                        <span class="perfume-brand">${item.brand} // ${item.nature}</span>
+                        <h3 class="perfume-title">${item.name}</h3>
+                        <p class="perfume-desc">"${item.desc}"</p>
+                        <div class="perfume-meta">
+                            <span class="price">${item.price}</span>
+                            <a href="#" class="doc-link" onclick="alert('Downloading ${item.doc} detailed composition specs...'); return false;">
+                                Download Codex (.DOCX)
+                            </a>
+                        </div>
+                    `;
+                }
+                target.classList.remove('fade-out');
+            }, 300);
+        }
+
+        // Event listener orchestrators for structural configuration tags
+        document.querySelectorAll('.tag-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const filterType = e.target.getAttribute('data-filter');
+                const filterValue = e.target.getAttribute('data-value');
+
+                // Clear styling markers inside specific component tree container
+                document.querySelectorAll(`[data-filter="${filterType}"]`).forEach(b => b.classList.remove('active'));
+                
+                // Active marker management
+                e.target.classList.add('active');
+
+                // Update system states
+                activeFilters[filterType] = filterValue;
+                updateBookPage();
+            });
+        });
+
+        // Initialize display configuration state on boot load sequence
+        updateBookPage();
+    </script>
+</body>
+</html>
